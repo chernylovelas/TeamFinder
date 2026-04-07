@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} - TeamFinder{% endblock %}
+
+{% block content %}
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <h2>{{ project.title }}</h2>
+        <div class="d-flex align-items-center mb-3">
+            <img src="{{ project.author.avatar.url }}" alt="avatar" class="rounded-circle me-2" width="50" height="50">
+            <a href="{% url 'profile' project.author.id %}">{{ project.author.get_full_name }}</a>
+        </div>
+        <p>{{ project.description }}</p>
+        <p><strong>Статус:</strong> {{ project.get_status_display }}</p>
+        <p><strong>Участники:</strong> {{ project.participants.count }}</p>
+    </div>
+</div>
+{% endblock %}
